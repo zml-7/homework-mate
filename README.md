@@ -53,7 +53,7 @@ bash install.sh
 - `bash install.sh --no-start`：安装后不启动服务。
 - `bash install.sh --dry-run`：只打印计划。
 
-插件安装完成后需要手动退出并重新打开 DSH 才会生效。视频自动完成还需要本机 Chromium，可用 `HM_CHROME_PATH` 指定其路径。安装脚本不处理你的账号、Cookie 或 API Key；这些仍然只保存在本机 `data/`。
+插件安装完成后需要手动退出并重新打开 DSH 才会生效。视频自动完成还需要本机 Chromium，可用 `HM_CHROME_PATH` 指定其路径。安装脚本不处理你的账号、Cookie 或 API Key；这些仍然只保存在本机 `data/`。如果当前目录是带 `.git` 的仓库，安装前会先运行仓库隐私检查，检查失败会停止安装；插件依赖安装使用 `--ignore-scripts`。
 
 ## 快速开始
 

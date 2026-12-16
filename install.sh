@@ -73,6 +73,12 @@ node -e 'const major=Number(process.versions.node.split(".")[0]); process.exit(m
 command -v npm >/dev/null 2>&1 || { echo "需要 npm。" >&2; exit 1; }
 
 cd "$APP_DIR"
+if [ -d .git ] && [ -f scripts/check-privacy.mjs ]; then
+  echo "[1/4] 安装前检查仓库隐私…"
+  node scripts/check-privacy.mjs || { echo "仓库隐私检查未通过，停止安装。" >&2; exit 1; }
+else
+  echo "[1/4] 当前目录没有 .git，跳过 Git 跟踪文件隐私检查。"
+fi
 echo "[1/4] 安装作业助手依赖…"
 if [ ! -d node_modules/cheerio ] || [ ! -d node_modules/playwright-core ]; then
   if [ "$DRY_RUN" = 1 ]; then
@@ -95,12 +101,12 @@ if [ "$INSTALL_PLUGIN" = 1 ]; then
   echo "  仓库内插件版本：$PLUGIN_VERSION"
   if [ "$DRY_RUN" = 1 ]; then
     echo "  [dry-run] npm pack --ignore-scripts --pack-destination $PACK_TMP $PLUGIN_DIR"
-    echo "  [dry-run] dsh plugin --profile $PROFILE add <打包后的 tgz>"
+    echo "  [dry-run] dsh plugin --profile $PROFILE add <打包后的 tgz> --ignore-scripts"
   else
     npm pack --ignore-scripts --pack-destination "$PACK_TMP" "$PLUGIN_DIR" >/dev/null
     TGZ="$(find "$PACK_TMP" -maxdepth 1 -name 'dsh-purge-community-*.tgz' -print -quit)"
     [ -n "$TGZ" ] || { echo "插件打包失败，未找到 tgz。" >&2; exit 1; }
-    dsh plugin --profile "$PROFILE" add "$TGZ"
+    dsh plugin --profile "$PROFILE" add "$TGZ" --ignore-scripts
     DSH_HOME_EFFECTIVE="${DSH_HOME:-$HOME/.dsh}"
     INSTALLED_PKG="$DSH_HOME_EFFECTIVE/profiles/$PROFILE/node_modules/dsh-purge-community/package.json"
     if [ -f "$INSTALLED_PKG" ]; then
