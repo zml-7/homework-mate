@@ -223,7 +223,9 @@ homework-mate/
 ├─ scripts/decode_font.py  章节测验字体混淆解码（需 fonttools）
 ├─ resource/font_map_table.json 字形哈希映射表
 ├─ tests/                  测试
-└─ docs/screenshots/       本机截图
+├─ docs/screenshots/       本机截图
+└─ plugins/
+   └─ dsh-purge-community/ 当前安装的破甲插件源码快照 v1.7.26（MIT，独立许可证）
 ```
 
 ## API 速览
