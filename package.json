@@ -1,0 +1,21 @@
+{
+  "name": "homework-mate-mobile",
+  "version": "1.7.7",
+  "private": true,
+  "type": "module",
+  "description": "学习通作业助手 · 手机版：移动优先的作业管理、AI 解题与运行看板",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "HM_AI_USAGE_DISABLED=1 node --test tests/*.test.mjs",
+    "stop": "bash scripts/stop.sh",
+    "privacy:check": "node scripts/check-privacy.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "playwright-core": "^1.66.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
