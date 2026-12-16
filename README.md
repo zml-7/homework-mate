@@ -28,6 +28,14 @@
 | 隐私 | 密钥仅保存在本机 `data/`（文件权限 600）、界面不回显已保存 Key、一键清除全部数据、密码字段默认隐藏 |
 | PWA | 可安装到桌面、离线应用外壳（API 不缓存）、独立启动画面与主题色 |
 
+## 作业助手安装包
+
+作业助手是一个 PWA，占用本机 Node 服务的安装包是 ZIP，不是独立 Android APK：
+
+[下载 作业助手-手机版-v1.7.7.zip](./作业助手-手机版-v1.7.7.zip)
+
+解压后进入 `homework-mate` 目录，运行 `bash install.sh`（或已经配置好时运行 `./scripts/start.sh`）。DSH Go 是可选的运行宿主，不是作业助手本身。
+
 ## Android 安装包（DSH Go APK + 破甲插件）
 
 在 Android 上使用时，先安装 DSH Go APK，再安装破甲插件：
