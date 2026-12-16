@@ -28,6 +28,33 @@
 | 隐私 | 密钥仅保存在本机 `data/`（文件权限 600）、界面不回显已保存 Key、一键清除全部数据、密码字段默认隐藏 |
 | PWA | 可安装到桌面、离线应用外壳（API 不缓存）、独立启动画面与主题色 |
 
+## 一键安装（作业助手 + 破甲插件）
+
+安装流程会直接读取本仓库：
+
+1. 安装作业助手的 Node 依赖。
+2. 从 `plugins/dsh-purge-community` 打包破甲插件，调用 `dsh plugin` 安装到当前 DSH profile（默认 `web`）。
+3. 启动作业助手本机服务。
+
+在手机/Ubuntu 的 DSH 终端中执行：
+
+```bash
+git clone https://github.com/zml-7/homework-mate.git
+cd homework-mate
+bash install.sh
+```
+
+如果当前目录里已经有本项目，直接运行 `bash install.sh`。它默认读取当前 checkout 的插件源码；不在仓库目录时才会从 GitHub 克隆到 `~/homework-mate`。
+
+常用选项：
+
+- `bash install.sh --profile web`：指定要安装插件的 DSH profile。
+- `bash install.sh --no-plugin`：只装作业助手。
+- `bash install.sh --no-start`：安装后不启动服务。
+- `bash install.sh --dry-run`：只打印计划。
+
+插件安装完成后需要手动退出并重新打开 DSH 才会生效。视频自动完成还需要本机 Chromium，可用 `HM_CHROME_PATH` 指定其路径。安装脚本不处理你的账号、Cookie 或 API Key；这些仍然只保存在本机 `data/`。
+
 ## 快速开始
 
 环境要求：Node.js 22+，Android / iOS 现代浏览器。章节测验的题干解码还需要 `python3` + `fonttools`：
@@ -200,6 +227,7 @@ npm test
 ```text
 homework-mate/
 ├─ server.mjs              本机 HTTP 服务与 API
+├─ install.sh              一键安装作业助手与破甲插件
 ├─ src/
 │  ├─ config.mjs           配置/密钥/会话/重置
 │  ├─ demo-data.mjs        7 项示例作业

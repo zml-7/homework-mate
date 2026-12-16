@@ -16,3 +16,5 @@ The extract matches the installed profile package. The installed copy has a loca
 Excluded from this source snapshot: `node_modules`, local runtime state, backups, logs, and the user's runtime `prompt-inject.md` / settings files. Those are not part of the distributable plugin source.
 
 This plugin is a separate MIT-licensed component; the repository's root MIT license does not override the notices and licenses bundled inside this directory.
+
+The repository root `install.sh` reads this directory, packs it, installs it into the current DSH profile, and then starts the local app.
