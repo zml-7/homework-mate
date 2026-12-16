@@ -28,6 +28,17 @@
 | 隐私 | 密钥仅保存在本机 `data/`（文件权限 600）、界面不回显已保存 Key、一键清除全部数据、密码字段默认隐藏 |
 | PWA | 可安装到桌面、离线应用外壳（API 不缓存）、独立启动画面与主题色 |
 
+## Android 安装包（DSH Go APK + 破甲插件）
+
+在 Android 上使用时，先安装 DSH Go APK，再安装破甲插件：
+
+- DSH Go 1.0.15 arm64 APK（202 MB，放在 GitHub Release 附件中）
+- 破甲插件 `dsh-purge-community-1.7.26.tgz`
+
+下载页：<https://github.com/zml-7/homework-mate/releases/tag/dsh-go-v1.0.15>
+
+APK 超过 GitHub 普通仓库单文件 100 MB 限制，因此以 Release 附件发布；Release 同时提供插件 tgz 和 `SHA256SUMS.txt`。DSH Go 的源码与 AGPL-3.0 许可信息见 `third_party/dsh-go/`。
+
 ## 一键安装（作业助手 + 破甲插件）
 
 安装流程会直接读取本仓库：
